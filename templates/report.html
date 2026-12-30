@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>质量管理体系文件审核报告</title>
+<style>
+:root{
+  --ink:#1a1d21; --sub:#5b6470; --line:#dfe3e8; --bg:#f4f6f8; --card:#fff;
+  --brand:#0f4c81; --brand2:#e8f1f8; --ok:#1a7f4b; --part:#b06a00; --nc:#b3261e; --na:#6b7280;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,"PingFang SC","Microsoft YaHei","Source Han Sans SC",sans-serif;}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 20px 60px}
+header.top{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin-bottom:18px}
+h1{font-size:24px;margin:0 0 6px;letter-spacing:.5px}
+.sub{color:var(--sub);font-size:13px}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;margin-right:6px}
+.tag.warn{background:#fff4e5;color:#8a5a00;border:1px solid #f0d7ae}
+.tag.ai{background:#fdecea;color:#8f1d17;border:1px solid #f2c9c5}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card .k{font-size:12px;color:var(--sub)}
+.card .v{font-size:26px;font-weight:600;margin-top:2px}
+.card .v small{font-size:13px;font-weight:400;color:var(--sub);margin-left:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 12px;padding-left:10px;border-left:3px solid var(--brand)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.f{display:flex;align-items:center;gap:8px;min-height:34px}
+.f label{width:78px;color:var(--sub);font-size:13px;flex:none}
+.f input,.f select{flex:1;border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit;background:#fff}
+.f input:focus,.f select:focus{outline:2px solid #cfe2f3;border-color:#9fc3e0}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}
+.toolbar input[type=search]{width:220px;border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.toolbar select{border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:6px;padding:6px 14px;cursor:pointer;font:inherit}
+.btn.ghost{background:#fff;color:var(--brand)}
+.btn.gray{background:#fff;color:var(--sub);border-color:var(--line)}
+.btn:active{transform:translateY(1px)}
+.hint{font-size:12px;color:var(--sub)}
+.chapter{margin:10px 0 4px}
+.chapter summary{cursor:pointer;font-weight:600;color:var(--brand);padding:6px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;font-size:13px}
+th{background:#eef3f8;font-weight:600;text-align:left}
+col.c-no{width:64px}
+col.c-title{width:150px}
+col.c-st{width:92px}
+col.c-sev{width:86px}
+col.c-doc{width:130px}
+col.c-ex{width:24%}
+col.c-gap{width:22%}
+col.c-own{width:80px}
+td textarea{width:100%;border:1px solid transparent;background:transparent;font:inherit;resize:vertical;min-height:34px;padding:2px 4px;field-sizing:content}
+td textarea:hover{border-color:var(--line);background:#fcfdfe}
+td textarea:focus{border-color:#9fc3e0;background:#fff;outline:none}
+td input{width:100%;border:1px solid transparent;background:transparent;font:inherit;padding:2px 4px}
+td input:hover{border-color:var(--line)}
+td select{width:100%;border:1px solid var(--line);border-radius:4px;padding:3px;font:inherit;background:#fff}
+.st-符合{color:var(--ok);font-weight:600}
+.st-部分符合{color:var(--part);font-weight:600}
+.st-不符合{color:var(--nc);font-weight:600}
+.st-未覆盖{color:var(--nc);font-weight:700}
+.st-不适用{color:var(--na)}
+.pri{font-weight:700;font-size:12px;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.pri.P1{background:#fdecea;color:#b3261e;border:1px solid #f2c9c5}
+.pri.P2{background:#fff4e5;color:#8a5a00;border:1px solid #f0d7ae}
+.pri.P3{background:#eef1f4;color:#5b6470;border:1px solid #dfe3e8}
+.row-ai td:first-child{box-shadow:inset 3px 0 0 #d9534f}
+.bad-tag{color:var(--nc);font-size:11px}
+.banner{background:#fff8e6;border:1px solid #f0d7ae;color:#7a5200;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px;display:none}
+footer{color:var(--sub);font-size:12px;line-height:1.8;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:600}
+.pill.通过{background:#e7f6ee;color:#1a7f4b}
+.pill.有条件通过{background:#fff4e5;color:#8a5a00}
+.pill.不通过{background:#fdecea;color:#b3261e}
+.pill.empty{background:#eef1f4;color:#6b7280}
+@media print{
+  body{background:#fff;font-size:12px}
+  .toolbar,.btn,.no-print,header.top .tag.ai{display:none!important}
+  section,.card{border:none;box-shadow:none;padding:0;margin-bottom:10px}
+  .cards{grid-template-columns:repeat(6,1fr);gap:6px}
+  table{page-break-inside:auto}
+  th{background:#eef3f8!important;-webkit-print-color-adjust:exact}
+  .chapter{page-break-inside:auto}
+  textarea,select,input{border:none!important;background:transparent!important;appearance:none}
+  }
+@media (max-width:900px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>质量管理体系文件审核报告</h1>
+  <div class="sub">
+    <span id="orgName">—</span>　|　审核编号 <span id="auditId">—</span>　|　审核类型：文件审核　|　审核日期 <span id="auditDate">—</span>
+  </div>
+  <div style="margin-top:8px">
+    <span class="tag warn" id="stdTag">依据：GB/T 19001—XXXX/ISO 9001:2026（征求意见稿）</span>
+    <span class="tag warn" id="scopeTag" style="display:none">审核范围：抽样/重点文件，结论仅适用于受审文件</span>
+    <span class="tag ai">※ 标注项为 AI 初判，须审核员复核</span>
+  </div>
+</header>
+
+<div id="restoreBanner" class="banner"></div>
+
+<div class="cards">
+  <div class="card"><div class="k">文件符合性结论</div><div class="v"><span id="conclPill" class="pill empty">未判定</span></div></div>
+  <div class="card"><div class="k">覆盖率</div><div class="v"><span id="cov">0</span><small>%</small></div></div>
+  <div class="card"><div class="k">符合率</div><div class="v"><span id="conf">0</span><small>%</small></div></div>
+  <div class="card"><div class="k">不符合项</div><div class="v"><span id="ncCount">0</span><small>项</small></div></div>
+  <div class="card"><div class="k">严重 / 一般</div><div class="v"><span id="sevCount">0/0</span></div></div>
+  <div class="card"><div class="k">加权风险分</div><div class="v"><span id="risk">0</span></div></div>
+</div>
+
+<section>
+  <h2>一、审核概况</h2>
+  <div class="grid2">
+    <div class="f"><label>受审组织</label><input data-meta="org"></div>
+    <div class="f"><label>审核编号</label><input data-meta="audit_id"></div>
+    <div class="f"><label>审核员</label><input data-meta="auditor"></div>
+    <div class="f"><label>审核组长</label><input data-meta="reviewer"></div>
+    <div class="f"><label>审核日期</label><input data-meta="date" type="date"></div>
+    <div class="f"><label>审核依据</label><input data-meta="std"></div>
+    <div class="f"><label>审核范围模式</label>
+      <select data-meta="audit_mode">
+        <option value="">未设定</option>
+        <option value="full">全量审核（全部受审文件）</option>
+        <option value="priority">重点文件审核（手册+核心程序）</option>
+        <option value="sample">抽样审核（指定文件/过程）</option>
+      </select>
+    </div>
+    <div class="f"><label>受审文件数</label><input value="" id="docCount" readonly style="color:var(--sub)"></div>
+  </div>
+  <div class="f" style="align-items:flex-start;margin-top:6px"><label>范围说明</label><textarea data-meta="audit_mode_note" rows="2" style="flex:1;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit" placeholder="纳入本次审核的文件、抽样口径、未覆盖文件及后续批次安排"></textarea></div>
+  <div class="f" style="align-items:flex-start"><label>体系范围</label><textarea data-meta="scope" rows="2" style="flex:1;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit"></textarea></div>
+</section>
+
+<section>
+  <h2>二、受审文件清单</h2>
+  <table>
+    <colgroup><col style="width:16%"><col style="width:44%"><col style="width:16%"><col style="width:24%"></colgroup>
+    <thead><tr><th>文件编号</th><th>文件名称</th><th>层级</th><th>版本</th></tr></thead>
+    <tbody id="docBody"></tbody>
+  </table>
+  <div class="hint" style="margin-top:8px">文件清单由审核准备阶段登记；此处仅作核对，不在此处增删。</div>
+</section>
+
+<section>
+  <h2>三、条款符合性判定</h2>
+  <div class="toolbar no-print">
+    <input type="search" id="q" placeholder="搜索条款号 / 关键词">
+    <select id="fChapter"><option value="">全部章节</option></select>
+    <select id="fStatus">
+      <option value="">全部状态</option><option>符合</option><option>部分符合</option>
+      <option>不符合</option><option>未覆盖</option><option>不适用</option><option value="__empty">待判</option>
+    </select>
+    <select id="fSev">
+      <option value="">全部级别</option><option value="major">严重</option>
+      <option value="minor">一般</option><option value="observation">观察</option>
+    </select>
+    <label class="hint"><input type="checkbox" id="fAi"> 仅看 AI 初判</label>
+    <span style="flex:1"></span>
+    <button class="btn" id="btnSave">保存当前版本（下载 HTML）</button>
+    <button class="btn ghost" id="btnJson">导出 JSON</button>
+    <button class="btn ghost" id="btnCsv">导出 CSV</button>
+    <button class="btn gray" id="btnReset">恢复初始版本</button>
+    <button class="btn gray no-print" onclick="window.print()">打印</button>
+  </div>
+  <div class="hint no-print">所有判定字段可直接修改，修改即时重算统计并自动暂存；点“保存当前版本”会把修改写进新 HTML 文件，下次打开即还原。</div>
+  <div id="tableArea" style="margin-top:10px"></div>
+</section>
+
+<section>
+  <h2>四、不符合项清单</h2>
+  <table>
+    <colgroup><col style="width:9%"><col style="width:10%"><col style="width:10%"><col style="width:37%"><col style="width:20%"><col style="width:14%"></colgroup>
+    <thead><tr><th>编号</th><th>条款</th><th>级别</th><th>事实与缺口</th><th>文件位置</th><th>责任部门</th></tr></thead>
+    <tbody id="ncBody"></tbody>
+  </table>
+</section>
+
+<section>
+  <h2>五、文件齐套性</h2>
+  <table>
+    <colgroup><col style="width:52%"><col style="width:16%"><col style="width:32%"></colgroup>
+    <thead><tr><th>应有文件</th><th>状态</th><th>对应受审文件</th></tr></thead>
+    <tbody id="kitBody"></tbody>
+  </table>
+</section>
+
+<section>
+  <h2>六、结论与建议</h2>
+  <div class="f"><label>结论</label>
+    <select id="conclSel">
+      <option value="">未判定</option><option>通过</option><option>有条件通过</option><option>不通过</option>
+    </select>
+    <span class="hint" id="conclHint"></span>
+  </div>
+  <div class="f" style="align-items:flex-start;margin-top:8px"><label>结论说明</label>
+    <textarea id="conclComment" rows="4" style="flex:1;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit"></textarea>
+  </div>
+  <div class="f" style="margin-top:8px"><label>审核员确认</label>
+    <label class="hint"><input type="checkbox" id="conclConfirm"> 本人已复核上述判定与结论</label>
+  </div>
+</section>
+
+<section>
+  <h2>七、改进建议</h2>
+  <div class="hint no-print" style="margin-bottom:10px">按优先级分三档：<b>P1 立即整改</b>（严重项或影响体系完整性）、<b>P2 限期整改</b>（一般项）、<b>P3 持续改进</b>（观察项/表述优化）。建议措施、责任部门、完成时限、验收标志均可编辑，随“保存当前版本”回编。</div>
+  <div class="toolbar no-print">
+    <button class="btn ghost" id="btnImpReset">按不符合项重新生成建议</button>
+    <span class="hint" id="impSum"></span>
+  </div>
+  <table>
+    <colgroup><col style="width:10%"><col style="width:7%"><col style="width:35%"><col style="width:12%"><col style="width:12%"><col style="width:24%"></colgroup>
+    <thead><tr><th>优先级</th><th>条款</th><th>建议措施</th><th>责任部门</th><th>建议完成</th><th>验收标志</th></tr></thead>
+    <tbody id="impBody"></tbody>
+  </table>
+  <div class="hint" style="margin-top:8px">建议措施由不符合项缺口自动生成，属<b>改进方向建议</b>，不替代审核员对整改方案的最终确认。</div>
+</section>
+
+<footer>
+  <div>声明：本报告为<b>文件符合性审核</b>结论，仅反映体系文件对标准的覆盖、充分与一致性，<b>不构成体系运行有效性结论</b>，亦不能替代现场审核。</div>
+  <div>依据版本：<span id="stdFoot">GB/T 19001—XXXX/ISO 9001:2026（征求意见稿）</span>。该版本为征求意见稿，正式标准发布后须重新核对条款并复核结论。</div>
+  <div>AI 初判声明：报告中标注“※”的条目由系统初判生成，已由/须由审核员逐条复核确认；未经确认的条目不得作为最终审核结论。</div>
+  <div>最后保存：<span id="savedAt">—</span></div>
+</footer>
+</div>
+
+<script id="audit-data" type="application/json">__DATA_JSON__</script>
+<script>
+(function(){
+  const CHAPTER_TITLES={ "4":"组织环境","5":"领导作用","6":"策划","7":"支持","8":"运行","9":"绩效评价","10":"改进" };
+  const exported = !!document.querySelector('meta[name=exported]');
+  let DATA, ORIGINAL;
+  try{ DATA = JSON.parse(document.getElementById('audit-data').textContent); }catch(e){ DATA={meta:{},findings:[],conclusion:{}}; }
+
+  const clone = o => JSON.parse(JSON.stringify(o));
+  ORIGINAL = clone(DATA);
+
+  // 本机草稿恢复（导出的 HTML 文件优先使用内嵌数据）
+  if(!exported){
+    try{
+      const raw=localStorage.getItem("qms-audit-draft:"+(DATA.meta.audit_id||""));
+      if(raw){
+        const draft=JSON.parse(raw);
+        if(draft && draft.meta && draft.meta.audit_id===DATA.meta.audit_id && draft.savedAt && draft.savedAt>DATA.meta._builtAt){
+          DATA=draft.data; DATA.savedAt=draft.savedAt;
+          const b=document.getElementById('restoreBanner');
+          b.style.display='block';
+          b.textContent='已恢复本地暂存的修改（'+draft.savedAt+'）。如需回到初始版本，点“恢复初始版本”。';
+        }
+      }
+    }catch(e){}
+  }else{
+    try{ localStorage.removeItem("qms-audit-draft:"+(DATA.meta.audit_id||"")); }catch(e){}
+  }
+
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function compute(){
+    const fs=DATA.findings;
+    const na=fs.filter(f=>f.status==='不适用').length;
+    const applicable=fs.length-na;
+    const judged=fs.filter(f=>f.status && f.status!=='不适用').length;
+    const c=k=>fs.filter(f=>f.status===k).length;
+    const s=k=>fs.filter(f=>f.severity===k).length;
+    return {applicable,judged,cov:applicable?judged/applicable*100:0,conf:applicable?c('符合')/applicable*100:0,
+      confCount:c('符合'),part:c('部分符合'),nc:c('不符合'),miss:c('未覆盖'),na,
+      major:s('major'),minor:s('minor'),obs:s('observation'),
+      ncTotal:c('不符合')+c('部分符合')+c('未覆盖'),
+      risk:s('major')*10+s('minor')*3+s('observation')*1};
+  }
+
+  function recommend(st){
+    if(st.major>0||st.ncTotal>15) return '不通过';
+    if(st.ncTotal>5) return '有条件通过';
+    return st.judged? '通过':'未判定';
+  }
+
+  function renderStats(){
+    const st=compute();
+    $('#cov').textContent=st.cov.toFixed(1);
+    $('#conf').textContent=st.conf.toFixed(1);
+    $('#ncCount').textContent=st.ncTotal;
+    $('#sevCount').textContent=st.major+'/'+st.minor;
+    $('#risk').textContent=st.risk;
+    const p=$('#conclPill'); const r=DATA.conclusion.result||'未判定';
+    p.textContent=r; p.className='pill '+(DATA.conclusion.result?DATA.conclusion.result:'empty');
+    const sel=$('#conclSel');
+    if(sel.value!==(DATA.conclusion.result||'')) sel.value=DATA.conclusion.result||'';
+    $('#conclHint').textContent='系统建议：'+recommend(st)+'　'+(st.cov<95?'（覆盖率不足 95%，结论须谨慎）':'');
+  }
+
+  function renderMeta(){
+    DATA.meta=DATA.meta||{};
+    document.querySelectorAll('[data-meta]').forEach(el=>{
+      const k=el.dataset.meta; el.value=DATA.meta[k]||'';
+      if(!el._b){
+        el._b=true;
+        el.addEventListener('input',()=>{ DATA.meta[k]=el.value; syncHeader(); autosave(); });
+        el.addEventListener('change',()=>{ DATA.meta[k]=el.value; syncHeader(); autosave(); });
+      }
+    });
+    syncHeader();
+  }
+  function syncHeader(){
+    $('#orgName').textContent=DATA.meta.org||'（未填组织）';
+    $('#auditId').textContent=DATA.meta.audit_id||'—';
+    $('#auditDate').textContent=DATA.meta.date||'—';
+    $('#stdTag').textContent='依据：'+(DATA.meta.std||'GB/T 19001—XXXX/ISO 9001:2026（征求意见稿）');
+    $('#stdFoot').textContent=DATA.meta.std||'GB/T 19001—XXXX/ISO 9001:2026（征求意见稿）';
+    const t=document.title; document.title=(DATA.meta.org||'')+' 质量管理体系文件审核报告';
+    const mode=DATA.meta.audit_mode||'';
+    const tag=$('#scopeTag');
+    if(tag){
+      if(mode && mode!=='full'){
+        const label={priority:'重点文件审核',sample:'抽样审核'}[mode]||mode;
+        tag.style.display='inline-block';
+        tag.textContent='审核范围：'+label+'（'+(DATA.meta.doc_set||[]).length+' 份），结论仅适用于受审文件';
+      }else{ tag.style.display='none'; }
+    }
+  }
+
+  function renderDocs(){
+    const b=$('#docBody'); b.innerHTML='';
+    (DATA.meta.doc_set||[]).forEach(d=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML='<td>'+esc(d.id)+'</td><td>'+esc(d.name)+'</td><td>'+esc(d.level)+'</td><td>'+esc(d.version)+'</td>';
+      b.appendChild(tr);
+    });
+    if(!(DATA.meta.doc_set||[]).length) b.innerHTML='<tr><td colspan="4" class="hint">未登记受审文件</td></tr>';
+    const dc=$('#docCount'); if(dc) dc.value=(DATA.meta.doc_set||[]).length+' 份';
+  }
+
+  const STATUS=['符合','部分符合','不符合','未覆盖','不适用'];
+  const SEVL=[['','—'],['major','严重'],['minor','一般'],['observation','观察']];
+
+  function match(f,q,ch,st,sev,onlyAi){
+    if(ch && f.clause.split('.')[0]!==ch) return false;
+    if(st){ if(st==='__empty'){ if(f.status) return false; } else if(f.status!==st) return false; }
+    if(sev && f.severity!==sev) return false;
+    if(onlyAi && !f.ai) return false;
+    if(q){ const s=(f.clause+' '+f.title+' '+f.doc_ref+' '+f.excerpt+' '+f.gap+' '+f.owner+' '+f.note).toLowerCase();
+      if(!s.includes(q.toLowerCase())) return false; }
+    return true;
+  }
+
+  function renderTable(){
+    const q=$('#q').value.trim(), ch=$('#fChapter').value, st=$('#fStatus').value,
+          sev=$('#fSev').value, ai=$('#fAi').checked;
+    const area=$('#tableArea'); area.innerHTML='';
+    const groups={};
+    DATA.findings.forEach((f,i)=>{ (groups[f.clause.split('.')[0]]=groups[f.clause.split('.')[0]]||[]).push([f,i]); });
+    Object.keys(groups).sort((a,b)=>Number(a)-Number(b)).forEach(chNo=>{
+      const rows=groups[chNo].filter(([f,i])=>match(f,q,ch,st,sev,ai));
+      if(!rows.length) return;
+      const d=document.createElement('details'); d.className='chapter'; d.open=true;
+      const done=groups[chNo].filter(([f])=>f.status&&f.status!=='不适用').length;
+      d.innerHTML='<summary>第'+chNo+'章 '+(CHAPTER_TITLES[chNo]||'')+'　<span class="hint">（已判 '+done+'/'+groups[chNo].length+'）</span></summary>';
+      const tb=document.createElement('table');
+      tb.innerHTML='<colgroup><col class="c-no"><col class="c-title"><col class="c-st"><col class="c-sev"><col class="c-doc"><col class="c-ex"><col class="c-gap"><col class="c-own"></colgroup>'+
+        '<thead><tr><th>条款</th><th>标题</th><th>判定</th><th>级别</th><th>文件位置</th><th>证据摘录</th><th>缺口说明</th><th>责任部门</th></tr></thead>';
+      const tbody=document.createElement('tbody');
+      rows.forEach(([f,i])=>{
+        const tr=document.createElement('tr');
+        if(f.ai) tr.className='row-ai';
+        const opts=STATUS.map(s=>'<option '+(f.status===s?'selected':'')+'>'+s+'</option>').join('');
+        const sevOpts=SEVL.map(([v,t])=>'<option value="'+v+'" '+(f.severity===v?'selected':'')+'>'+t+'</option>').join('');
+        tr.innerHTML='<td><b>'+esc(f.clause)+'</b>'+(f.ai?'<div class="bad-tag">※AI</div>':'')+'</td>'+
+          '<td>'+esc(f.title)+'</td>'+
+          '<td><select data-i="'+i+'" data-f="status"><option value="" '+(f.status?'':'selected')+'>待判</option>'+opts+'</select></td>'+
+          '<td><select data-i="'+i+'" data-f="severity">'+sevOpts+'</select></td>'+
+          '<td><input data-i="'+i+'" data-f="doc_ref" value="'+esc(f.doc_ref)+'"></td>'+
+          '<td><textarea data-i="'+i+'" data-f="excerpt" rows="2">'+esc(f.excerpt)+'</textarea></td>'+
+          '<td><textarea data-i="'+i+'" data-f="gap" rows="2">'+esc(f.gap)+'</textarea></td>'+
+          '<td><input data-i="'+i+'" data-f="owner" value="'+esc(f.owner)+'"></td>';
+        tbody.appendChild(tr);
+      });
+      tb.appendChild(tbody);
+      d.appendChild(tb);
+      area.appendChild(d);
+    });
+    if(!area.children.length) area.innerHTML='<div class="hint">没有符合筛选条件的条款。</div>';
+    bindCells();
+  }
+
+  function bindCells(){
+    document.querySelectorAll('#tableArea [data-i]').forEach(el=>{
+      if(el._b) return; el._b=true;
+      const upd=()=>{
+        const f=DATA.findings[Number(el.dataset.i)]; const k=el.dataset.f;
+        f[k]=el.value;
+        if(k==='status'){
+          if(el.value==='符合'||el.value==='不适用'){ f.severity=''; f.nc_id=''; }
+          renderTable(); renderStats(); renderNC();
+          if(DATA._impAuto!==false){ ensureImpr(true); renderImpr(); }
+          return;
+        }
+        if(k==='severity'){ renderStats(); renderNC(); if(DATA._impAuto!==false){ ensureImpr(true); renderImpr(); } }
+        autosave();
+      };
+      el.addEventListener('change',upd); el.addEventListener('input',()=>{ if(el.tagName!=='SELECT'){ upd(); } });
+    });
+  }
+
+  function renderNC(){
+    const b=$('#ncBody'); b.innerHTML='';
+    const list=DATA.findings.filter(f=>['major','minor'].includes(f.severity)||['不符合','未覆盖','部分符合'].includes(f.status));
+    if(!list.length){ b.innerHTML='<tr><td colspan="6" class="hint">暂无不符合项</td></tr>'; return; }
+    list.forEach((f,idx)=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML='<td>'+esc(f.nc_id||('NC-'+String(idx+1).padStart(2,'0')))+'</td><td>'+esc(f.clause)+'</td>'+
+        '<td>'+({major:'严重',minor:'一般',observation:'观察'}[f.severity]||'—')+'</td>'+
+        '<td>'+esc((f.gap||f.excerpt||'').slice(0,200))+(f.ai?' <span class="bad-tag">※</span>':'')+'</td>'+
+        '<td>'+esc(f.doc_ref)+'</td><td>'+esc(f.owner)+'</td>';
+      b.appendChild(tr);
+    });
+  }
+
+  const KIT=[
+    ['质量手册','质量手册'],
+    ['文件与记录控制程序','文件控制|记录控制|成文信息'],
+    ['风险管理程序','风险|机遇'],
+    ['人力资源/能力管理程序','人力资源|能力|培训'],
+    ['采购与外部供方控制程序','采购|供方|供应商'],
+    ['设计与开发控制程序','设计|开发'],
+    ['生产和服务提供控制程序','生产|服务提供|过程控制'],
+    ['标识与可追溯性规定','标识|追溯'],
+    ['监视和测量资源控制程序','测量|校准|计量'],
+    ['检验与放行程序','检验|放行'],
+    ['不合格品控制程序','不合格'],
+    ['纠正措施程序','纠正措施'],
+    ['内部审核程序','内部审核|内审'],
+    ['管理评审程序','管理评审'],
+    ['持续改进程序','持续改进|改进'],
+  ];
+  function renderKit(){
+    const b=$('#kitBody'); b.innerHTML='';
+    const docs=DATA.meta.doc_set||[];
+    KIT.forEach(([label,re])=>{
+      const hit=docs.find(d=>new RegExp(re).test(d.name+' '+d.id));
+      const tr=document.createElement('tr');
+      tr.innerHTML='<td>'+label+'</td><td>'+(hit?'<span class="st-符合">已有</span>':'<span class="st-未覆盖">缺失/未见</span>')+
+        '</td><td>'+esc(hit?hit.id+' '+hit.name:'—')+'</td>';
+      b.appendChild(tr);
+    });
+  }
+
+  function renderConcl(){
+    const sel=$('#conclSel');
+    sel.value=DATA.conclusion.result||'';
+    $('#conclComment').value=DATA.conclusion.comment||'';
+    $('#conclConfirm').checked=!!DATA.conclusion.confirmed;
+  }
+  $('#conclSel').addEventListener('change',e=>{DATA.conclusion.result=e.target.value;renderStats();autosave();});
+  $('#conclComment').addEventListener('input',e=>{DATA.conclusion.comment=e.target.value;autosave();});
+  $('#conclConfirm').addEventListener('change',e=>{DATA.conclusion.confirmed=e.target.checked;autosave();});
+
+  // 改进建议：由不符合项自动生成，可编辑、可重新生成
+  const IMP_PRI=[['P1','P1 立即整改'],['P2','P2 限期整改'],['P3','P3 持续改进']];
+  const IMP_DUE={major:'2 周内',minor:'1 个月内',observation:'下一版文件发布前'};
+  function defaultImpr(){
+    const ncs=DATA.findings.filter(f=>['部分符合','不符合','未覆盖'].includes(f.status));
+    return ncs.map((f,i)=>({
+      id:'IMP-'+String(i+1).padStart(2,'0'),
+      priority: f.severity==='major'?'P1':(f.severity==='observation'?'P3':'P2'),
+      clause: f.clause,
+      action: (f.note&&f.note.trim())? f.note.trim() : ('按缺口说明修订文件：'+String(f.gap||'').slice(0,160)),
+      owner: f.owner||'',
+      due: IMP_DUE[f.severity]||'1 个月内',
+      acceptance: '修订后文件经审核员复核，'+f.clause+' 判定改为“符合”'
+    }));
+  }
+  function ensureImpr(force){
+    if(force||!Array.isArray(DATA.improvements)){ DATA.improvements=defaultImpr(); DATA._impAuto=true; }
+  }
+  function renderImpr(){
+    ensureImpr(false);
+    const b=$('#impBody'); b.innerHTML='';
+    const list=DATA.improvements||[];
+    if(!list.length){ b.innerHTML='<tr><td colspan="6" class="hint">暂无不符合项，无需整改建议。</td></tr>'; }
+    list.forEach((it,i)=>{
+      const tr=document.createElement('tr');
+      const priOpts=IMP_PRI.map(([v,t])=>'<option value="'+v+'" '+(it.priority===v?'selected':'')+'>'+t+'</option>').join('');
+      tr.innerHTML='<td><select data-imp="'+i+'" data-k="priority" class="pri '+(it.priority||'P3')+'">'+priOpts+'</select></td>'+
+        '<td><input data-imp="'+i+'" data-k="clause" value="'+esc(it.clause)+'"></td>'+
+        '<td><textarea data-imp="'+i+'" data-k="action" rows="2">'+esc(it.action)+'</textarea></td>'+
+        '<td><input data-imp="'+i+'" data-k="owner" value="'+esc(it.owner)+'"></td>'+
+        '<td><input data-imp="'+i+'" data-k="due" value="'+esc(it.due)+'"></td>'+
+        '<td><textarea data-imp="'+i+'" data-k="acceptance" rows="2">'+esc(it.acceptance)+'</textarea></td>';
+      b.appendChild(tr);
+    });
+    const n=id=>(DATA.improvements||[]).filter(x=>x.priority===id).length;
+    $('#impSum').textContent='共 '+list.length+' 项：P1 '+(n('P1')||0)+'｜P2 '+(n('P2')||0)+'｜P3 '+(n('P3')||0);
+    bindImpr();
+  }
+  function bindImpr(){
+    document.querySelectorAll('#impBody [data-imp]').forEach(el=>{
+      if(el._b) return; el._b=true;
+      const upd=()=>{
+        const i=Number(el.dataset.imp), k=el.dataset.k;
+        (DATA.improvements||[])[i][k]=el.value;
+        DATA._impAuto=false;
+        autosave();
+        if(k==='priority'){ el.className='pri '+el.value; renderImpr(); }
+      };
+      el.addEventListener('change',upd);
+      el.addEventListener('input',()=>{ if(el.tagName!=='SELECT') upd(); });
+    });
+  }
+  $('#btnImpReset').onclick=()=>{
+    if(!confirm('按当前不符合项重新生成改进建议？手工修改的建议将被覆盖。')) return;
+    ensureImpr(true); renderImpr(); autosave();
+  };
+
+  function autosave(){
+    DATA.meta._savedAt=new Date().toLocaleString('zh-CN');
+    $('#savedAt').textContent=DATA.meta._savedAt;
+    try{ localStorage.setItem("qms-audit-draft:"+(DATA.meta.audit_id||""), JSON.stringify({savedAt:new Date().toISOString(),data:DATA})); }catch(e){}
+  }
+
+  // 保存当前版本：把数据写回 HTML 自身，生成可回编的新文件
+  function saveHtml(){
+    const doc=document.documentElement.cloneNode(true);
+    const holder=doc.querySelector('#audit-data');
+    holder.textContent=JSON.stringify(DATA,null,1);
+    let head=doc.querySelector('head');
+    let m=head.querySelector('meta[name=exported]'); if(!m){ m=document.createElement('meta'); m.name='exported'; m.content='1'; head.appendChild(m); }
+    const html='<!DOCTYPE html>\n'+doc.outerHTML;
+    const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+    const a=document.createElement('a');
+    const name=(DATA.meta.org||'审核')+'_文件审核报告_'+(DATA.meta.date||'')+'.html';
+    a.href=URL.createObjectURL(blob); a.download=name; a.click(); URL.revokeObjectURL(a.href);
+  }
+
+  function dl(name,text,type){
+    const blob=new Blob([text],{type:type}); const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download=name; a.click(); URL.revokeObjectURL(a.href);
+  }
+  $('#btnSave').onclick=saveHtml;
+  $('#btnJson').onclick=()=>dl((DATA.meta.org||'audit')+'_审核数据.json',JSON.stringify(DATA,null,2),'application/json;charset=utf-8');
+  $('#btnCsv').onclick=()=>{
+    const head=['条款','条款标题','判定状态','级别','编号','文件位置','证据摘录','缺口说明','责任部门','备注','AI初判'];
+    const rows=DATA.findings.map(f=>[f.clause,f.title,f.status,f.severity,f.nc_id,f.doc_ref,f.excerpt,f.gap,f.owner,f.note,f.ai?'是':'']
+      .map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(','));
+    dl((DATA.meta.org||'audit')+'_审核明细.csv','\ufeff'+head.join(',')+'\n'+rows.join('\n'),'text/csv;charset=utf-8');
+  };
+  $('#btnReset').onclick=()=>{
+    if(!confirm('放弃本地修改，恢复为文件初始数据？')) return;
+    DATA=clone(ORIGINAL);
+    try{ localStorage.removeItem("qms-audit-draft:"+(DATA.meta.audit_id||"")); }catch(e){}
+    $('#restoreBanner').style.display='none';
+    renderAll();
+  };
+
+  ['#q','#fChapter','#fStatus','#fSev','#fAi'].forEach(s=>{
+    const el=$(s); el.addEventListener(el.type==='search'?'input':'change',renderTable);
+  });
+
+  function renderAll(){
+    renderMeta(); renderDocs(); renderTable(); renderNC(); renderKit(); renderConcl(); renderStats(); renderImpr();
+    const fc=$('#fChapter');
+    if(!fc.dataset.built){
+      Object.keys(CHAPTER_TITLES).forEach(ch=>{
+        if(DATA.findings.some(f=>f.clause.split('.')[0]===ch)){
+          const o=document.createElement('option'); o.value=ch; o.textContent='第'+ch+'章 '+CHAPTER_TITLES[ch]; fc.appendChild(o);
+        }});
+      fc.dataset.built='1';
+    }
+  }
+  renderAll();
+  $('#savedAt').textContent=DATA.meta._savedAt||'—';
+})();
+</script>
+</body>
+</html>
